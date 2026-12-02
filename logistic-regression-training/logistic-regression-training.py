@@ -16,7 +16,7 @@ def train_logistic_regression(X: np.ndarray, y: np.ndarray, lr: float = 0.1, ste
     X = np.hstack((X, np.ones((m, 1))))
     
     for _ in range(steps):
-        dLdw = np.ones(m) @ (X * (_sigmoid(X @ w) - y).reshape(-1,1)) / m
+        dLdw = np.sum(X * (_sigmoid(X @ w) - y).reshape(-1,1), axis=0) / m
         w -= lr * dLdw
 
     return (w[:-1], float(w[-1]))
